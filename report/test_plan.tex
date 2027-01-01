@@ -1,0 +1,76 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.6cm,headheight=26pt]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{booktabs,tabularx,array,fancyhdr,amsmath,tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\itshape Design of a Track Day Rear Wing for the Mazda MX-5\\Test plan, December 2026}
+\fancyfoot[R]{\small \thepage\ \textbar\ P\,a\,g\,e}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+\section*{Test Plan for One Upright}
+Nothing in this plan has been carried out. It has two stages. A half size printed copy is tested first, to check the method, rig and script. It cannot show that the aluminium part is strong enough. The full size aluminium upright is tested second.
+
+\subsection*{Rig}
+\begin{center}\begin{tikzpicture}[>={Stealth[length=2mm]},scale=1.0]
+\fill[pattern=north east lines] (-0.6,-0.35) rectangle (1.8,0); \draw[thick] (-0.6,0) -- (1.8,0);
+\draw[line width=3pt] (0.3,0) -- (1.5,3.6) .. controls (1.8,4.6) and (2.6,4.4) .. (4.0,3.9);
+\node[font=\small,anchor=west] at (1.9,-0.2) {foot bolted to a stiff plate};
+\draw[thick] (-1.6,1.9) -- (0.93,1.9); \fill[pattern=north east lines] (-1.9,1.4) rectangle (-1.6,2.4); \draw[thick](-1.6,1.4)--(-1.6,2.4);
+\node[font=\small,anchor=south] at (-1.75,2.45) {sideways stay at brace hole};
+\fill (4.0,3.9) circle (2pt); \draw[->,thick] (4.0,3.9) -- (5.6,3.9) node[right,font=\small] {string over pulley};
+\draw[thick] (5.6,3.9) -- (5.6,2.9); \draw (5.3,2.4) rectangle (5.9,2.9); \node[font=\small,anchor=west] at (5.95,2.65) {weights};
+\draw[<-,thick] (3.8,3.75) -- (3.8,2.9) node[below,font=\small] {dial gauge};
+\node[draw,font=\small] at (3.2,4.75) {accelerometer}; \draw (3.2,4.55) -- (3.4,4.2);
+\end{tikzpicture}\end{center}
+In the drawing the load is shown to the right for clarity. In the real rig it pulls \textbf{sideways}, out of the plane of the upright, through the two wing bolt holes. The stay holds the brace hole sideways only, as the model does.
+
+\subsection*{Specimens and Predictions}
+\begin{tabularx}{\textwidth}{@{}Xll@{}}\toprule
+ & Printed, half size, PLA & Full size, 6082-T6\\\midrule
+Proof of & method only & the real part\\
+Loads (N), up and down & 0, 2.5, 5, 7.5, 10 & 0, 25, 50, 75, 100\\
+Predicted sideways deflection at the top load & 4.0 mm & 1.01 mm\\
+Tip mass for the tap test & 0.14 kg & 2.5 kg\\
+Predicted first frequency & 22 Hz & 33.6 Hz\\
+Proof load, then recheck zero & none & 150 N\\\bottomrule
+\end{tabularx}
+
+The printed values are scaled from the finite element results for a part at scale $s$: $\delta_p = \delta_{al}\,(E_{al}/E_p)\,(F_p/F_{al})/s$ and $f_p = f_{al}\sqrt{(E_p/\rho_p)/(E_{al}/\rho_{al})}/s$. $E_p$ was assumed to be 3.5 GPa. Print a bar from the same spool in the same direction, bend it, and use its measured value. Printed parts are weaker across the layers, so print the plates flat.
+
+\subsection*{Instruments}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}\toprule
+\textbf{Instrument} & \textbf{Use} & \textbf{Accuracy (Typical, Assumed)}\\\midrule
+Dial gauge, 0.01 mm & deflection at the load point & $\pm$0.02 mm\\
+Second dial gauge & movement of the stay and of the foot, subtracted from the reading & $\pm$0.02 mm\\
+Calibrated weights & load & $\pm$1\%\\
+Pulley & turns the load sideways & friction about 2\%\\
+Accelerometer or phone, at least 200 samples per second & tap test & frequency $\pm$0.5 Hz\\
+Torque wrench & bolts to the drawing torques & $\pm$4\%\\\bottomrule
+\end{tabularx}
+
+\subsection*{Steps}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Record the masses and measure the plate, spacer and block thicknesses.
+\item Assemble to the drawings, torque, and mark the bolt heads.
+\item Clamp the foot, fit the stay without preload, and zero the gauges.
+\item Load and unload once without recording, then zero again.
+\item Load in the steps above, then unload in the same steps, reading all gauges. Repeat three times.
+\item Full size only: hold 150 N for one minute, unload and check that the zero returns.
+\item Remove the string. Fit the tip mass and accelerometer, tap sideways and record 2 s. Repeat five times.
+\item Save the readings as \texttt{testing/loads.csv} and \texttt{testing/tap.csv} and run \texttt{testing/analyse\_test.m}.
+\item Check the paint marks on the bolts and look for cracks.
+\end{enumerate}
+For safety, wear eye protection, keep feet clear of the weights and put a soft stop under them.
+
+\subsection*{Pass Criteria and Comparison}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Deflection within 30\% of the prediction, and below the 10 mm requirement.
+\item Zero returns to within 0.05 mm.
+\item First frequency within 20\% of the prediction, and above 25 Hz for the aluminium part.
+\item No bolt movement and no cracks.
+\end{itemize}
+The wide tolerances are deliberate. The model treats the joints, spacers and stay as rigid, so a real part is expected to deflect more and ring lower. A larger gap than this would mean the model is wrong in some way, and the joints are the first place to look.
+\end{document}

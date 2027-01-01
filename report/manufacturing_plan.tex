@@ -1,0 +1,101 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.6cm,headheight=26pt]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{booktabs,tabularx,array,fancyhdr,amsmath,graphicx,url}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\itshape Design of a Track Day Rear Wing for the Mazda MX-5\\Manufacturing and inspection plan, December 2026}
+\fancyfoot[R]{\small \thepage\ \textbar\ P\,a\,g\,e}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+\section*{Manufacturing Plan}
+Nothing has been made. Processes and settings are proposals that a supplier or workshop would need to confirm.
+
+{\footnotesize\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}P{2.6cm}LL@{}}\toprule
+\textbf{Part} & \textbf{Process} & \textbf{Why} & \textbf{Operations in Order}\\\midrule
+Upright plates (8) & Water jet, then drill and ream & No heat affected zone, which laser cutting would leave in 6082-T6, a 2D shape in sheet & Nest and cut with holes undersize, deburr, clamp each pair and drill together, countermark the pair, anodise\\
+Boot joint blocks (2) & Saw and CNC mill & Two flat faces must be parallel & Saw, face both sides in one setup, mill outline and bore, drill, anodise\\
+Spacers (32) & Bought, 20 mm long & Standard part, cheaper in time than turning & Measure all lengths, sort into matched sets per upright\\
+Brace tabs (4) & CNC mill from bar & Small, two holes at right angles & Mill profile, drill base, turn part and drill web, deburr, anodise\\
+Wing brackets (2) & CNC mill, 3 axis, two setups & Underside follows the wing & Mill underside in soft jaws, flip and mill ears and slot, drill, ream pivot, anodise\\
+Chassis brackets (2) & CNC mill & Welding would weaken 6082-T6 near the joint & Wait for the car to be measured, mill as a handed pair, drill, anodise\\
+Brace tubes (2) & Saw and tap & Stock tube & Cut to length, bond or press threaded inserts, tap\\
+Drill jig (1) & 3D print & One off, shape is curved & Print hooked face up, press in steel bushes\\
+Wing (1) & Hand lay-up over foam & One off & Cut core, bond inserts, lay glass under inserts and carbon skin, vacuum bag, trim, fit end plates\\
+\bottomrule\end{tabularx}}
+
+\section*{Process FMEA}
+S severity, O occurrence, D detection, 1 to 10 (10 worst). Scores are my own judgement.
+
+{\scriptsize\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}P{2.4cm}LLccccL@{}}\toprule
+\textbf{Step} & \textbf{Failure} & \textbf{Cause} & \textbf{S} & \textbf{O} & \textbf{D} & \textbf{RPN} & \textbf{Control}\\\midrule
+Bond inserts & Weak bond & Poor surface preparation, void & 10 & 4 & 8 & 320 & Abrade and degrease, weigh adhesive, bond a test coupon with each batch\\
+Drill wing & Holes miss insert & Jig not seated or wrong station & 7 & 4 & 4 & 112 & Jig stop on nose, mark 410 mm from centre, second check before drilling\\
+Drill plate pairs & Holes not matching & Plates drilled separately or slipped & 7 & 4 & 3 & 84 & Clamp and pin the pair, drill together\\
+Water jet cut & Taper or burr at holes & Fast cut speed, worn nozzle & 4 & 5 & 3 & 60 & Cut holes undersize, drill to size\\
+Ream pivot & Oversize bore & Wrong reamer, chatter & 5 & 3 & 3 & 45 & Plug gauge\\
+Anodise & Fit too tight & Coating grows on bore and slot & 4 & 5 & 2 & 40 & Allow about 0.01 to 0.02 mm per face, gauge after coating\\
+Sort spacers & Lengths unequal & Mixed batches & 6 & 3 & 2 & 36 & Measure and match per upright\\
+Torque & Bolt left loose & Step missed & 9 & 3 & 3 & 81 & Paint mark every torqued head, count marks\\
+\bottomrule\end{tabularx}}
+
+\section*{Control Plan}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}LLP{2.4cm}P{2.6cm}L@{}}\toprule
+\textbf{Characteristic} & \textbf{Method} & \textbf{How Many} & \textbf{Record} & \textbf{If Out}\\\midrule
+Material grade & supplier certificate & each batch & certificate & reject\\
+Hole position, upright and bracket & height gauge or CMM on pins & every part & inspection sheet & drill new part\\
+Pivot bore 8 H11 & plug gauge & every part & pass or fail & new part\\
+Spacer length & micrometer & every spacer & value & face to match set\\
+Block thickness and parallelism & micrometer at four corners & every block & values & reface both\\
+Insert bond & tap test and coupon pull & each insert & load & remake\\
+Bolt torque & torque wrench, paint mark & every bolt & checklist & loosen and redo\\
+\bottomrule\end{tabularx}}
+
+\newpage
+\section*{Inspection Sheet: Critical Dimensions}
+{\footnotesize\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\textwidth}{@{}P{2cm}LP{2.4cm}P{2cm}P{2.2cm}P{1.2cm}@{}}\toprule
+\textbf{Drawing} & \textbf{Feature} & \textbf{Nominal and Limit} & \textbf{Gauge} & \textbf{Measured} & \textbf{OK?}\\\midrule
+MX-101 & Holes H1 to H4 position from datums & dia 0.2 & CMM & & \\
+MX-102 & Wing bolt holes, centre distance & $50.0\pm0.2$ & pins, caliper & & \\
+MX-101, 102 & Plate thickness & $6.0\pm0.2$ & micrometer & & \\
+MX-103 & Block thickness & $20.0\pm0.05$ & micrometer & & \\
+MX-103 & Faces parallel & 0.1 & indicator & & \\
+MX-104 & Spacer length, set of one upright & $20.0\pm0.05$ & micrometer & & \\
+MX-106 & Web square to base & 0.2 & square, feelers & & \\
+MX-107 & Slot width between ears & $32.4^{+0.2}_{0}$ & gauge blocks & & \\
+MX-107 & Pivot bore & 8 H11 & plug gauge & & \\
+MX-108 & Upright face flatness & 0.2 & surface plate & & \\
+Assembly & Wing angle, left and right & set value $\pm0.2^\circ$ & digital level & & \\
+Assembly & Height of highest point & below 1345 mm & tape & & \\
+\bottomrule\end{tabularx}}
+
+Part number and serial: \rule{4cm}{0.4pt}\quad Inspector: \rule{3cm}{0.4pt}\quad Date: \rule{2.5cm}{0.4pt}
+
+\section*{Design for Manufacture and Cost}
+These changes are proposed and have not been made to the CAD or tested.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Use one spacer part by fitting M8 bolts in the seven M6 positions of each upright and drill those holes 9.0. Two part numbers and a second bolt size disappear.
+\item Buy the spacers instead of turned ones. The part found is 20 mm outside diameter rather than 18, so the fit inside each frame member needs checking, and its length tolerance of $\pm0.1$ is looser than the drawing's $\pm0.05$, so sets must be measured and matched.
+\item Make the brace tabs from stock angle, which removes most of the machining. The base and web thickness would change and need rechecking.
+\item Nest the plates closely. Cutting each from its own rectangle buys more than three times the finished mass.
+\item Use one hand of chassis bracket by making its outline symmetrical, once the car has been measured.
+\end{itemize}
+
+The prices below replace two of the assumed costs, and both come out higher, so the parts total in the engineering pack rises from about 888 to about 1016~GBP.
+
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}LrrL@{}}\toprule
+\textbf{Item} & \textbf{Unit GBP, Ex VAT} & \textbf{Qty} & \textbf{Source and How Far It Was Checked}\\\midrule
+6082 spacer, M8, 20 long, 20 dia & 3.80 & 32 & GWR Fasteners, code GWR14204, collection page read, stock status unclear\\
+M8 male rod end & 19.54 & 4 & Simply Bearings INA GAR8-DO, from a search result, page not opened\\
+6082 plate, per kg & 2.25 & - & Granta EduPack\\
+Water jet cutting & not found & - & quoted online only, so 120 GBP stays assumed\\\bottomrule
+\end{tabularx}}
+\end{document}

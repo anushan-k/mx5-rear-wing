@@ -1,0 +1,285 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[a4paper,margin=2cm,headheight=26pt,headsep=12pt,footskip=26pt,columnsep=0.65cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17}
+\usepackage{graphicx,booktabs,array,fancyhdr,xurl,xcolor}
+\definecolor{navy}{HTML}{12379E}
+\definecolor{lapblue}{RGB}{36,125,224}
+\usepackage[colorlinks=true,allcolors=navy,pdftitle={Design of a Track Day Rear Wing for the Mazda MX-5},pdfauthor={Anushan Kugathasan}]{hyperref}
+\fancypagestyle{paper}{\fancyhf{}
+\fancyhead[R]{\small\itshape Design of a Track Day Rear Wing for the Mazda MX-5\\December 2026}
+\fancyfoot[R]{\small \thepage\ \textbar\ P\,a\,g\,e}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+\pagestyle{paper}
+\renewcommand{\arraystretch}{1.25}
+\renewcommand{\topfraction}{0.95}\renewcommand{\dbltopfraction}{0.95}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}
+\title{\fontsize{21}{26}\selectfont\spaceskip=0.25em\relax Design of a Track Day Rear Wing for the Mazda MX-5\endgraf\vspace{-9pt}}
+\newcommand{\dotsep}{\hspace{0.6em}\rule[0.45ex]{0.4ex}{0.4ex}\hspace{0.6em}}
+\author{\IEEEauthorblockN{Anushan Kugathasan\dotsep BEng Mechanical Engineering\dotsep London, United Kingdom}}
+\IEEEoverridecommandlockouts
+\renewcommand{\labelitemi}{\rule[0.3ex]{0.65ex}{0.65ex}}
+\begin{document}
+\IEEEaftertitletext{\vspace{-20pt}\noindent\rule{\textwidth}{0.6pt}\endgraf\vspace{5pt}
+{\centering\fontsize{8.5}{10}\selectfont\addfontfeature{LetterSpace=22}ABSTRACT\endgraf}\vspace{5pt}
+{\fontsize{10}{12.5}\selectfont\noindent This report describes the design study of a rear wing for a Mazda MX-5 (NC) that is used at track days. A lap time simulation was used to set a target for the downforce, a two dimensional model of the wing section was checked against published wind tunnel data, and the whole wing was then simulated with several end plate shapes. The lift of the two dimensional model agreed with the tunnel to within 2.5 percent. The mounts were reduced in mass with a topology optimisation and then redesigned as two thin plates, so that each upright bends about 1 mm under its design loads with a mass of 2.25 kg, against 3.3 kg for a solid plate that bent 5 mm.\endgraf}\vspace{4pt}
+\noindent\rule{\textwidth}{0.6pt}\endgraf\vspace{14pt}}
+\maketitle
+\thispagestyle{paper}
+
+\begin{table}[t]\centering\caption{Nomenclature}
+\begin{tabular}{llll}\toprule
+$C_l$ & lift coefficient, section & $C_lA$ & downforce area (m$^2$)\\
+$C_d$ & drag coefficient, section & $c$ & chord (m)\\
+$C_L$ & lift coefficient, wing & $y^+$ & wall distance score\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Introduction}
+A rear wing pushes the back of a car onto the road, which gives the tyres more grip in corners at the cost of some extra drag. A study like this has practical uses for a team or a driver. Testing on a circuit is expensive and the time there is limited, so a simulation gives a cheaper way of comparing ideas before any parts are made, and it shows whether a part is likely to be worth its cost and its weight. I wanted to know how much downforce would be worth aiming for on an MX-5, and whether a simple single element wing could reach it. I did not have access to the car, so the dimensions come from published figures and drawings and are treated as assumptions.
+
+The project had four objectives, which are listed below.
+\begin{itemize}
+\item To set a downforce target from a lap time simulation.
+\item To check a model of the wing section against wind tunnel data.
+\item To simulate the whole wing and choose its end plates.
+\item To design light mounts that can be manufactured.
+\end{itemize}
+
+\section{Input Values}
+The values used in the project are listed in Table~\ref{t:inputs}, with where each one came from and how much confidence can be placed in it. The values with low confidence are the ones that should be checked before any part is made.
+
+\begin{table*}[t]\centering\caption{Input Values and Their Sources}\label{t:inputs}
+\begin{tabular}{llll}\toprule
+\textbf{Input} & \textbf{Value} & \textbf{Source} & \textbf{Confidence}\\\midrule
+Car mass with driver & 1110 kg & Published soft top figure, as used in the lap time simulator & Medium\\
+Wing chord and span & 250 mm and 1.4 m & Chosen for this design & Chosen\\
+Speed in the wing simulations & 105 km/h & Chosen, and lower than the lap average of 128 km/h & Chosen\\
+Speed for the structural loads & 177 km/h & Top speed in the lap time simulator & Medium\\
+Tyre load sensitivity & 0.1 & Estimate from published tyre data & Low\\
+Wing mass & 5 kg & Cautious estimate & Low\\
+Total mass added to the car & 12 kg & Wing, mounts from the CAD model and brace & Low\\
+Sideways load on the wing & 200 N & Assumed, as no standard was found & Low\\
+Upright length below the boot lid & 350 mm & Assumed & Low\\\bottomrule
+\end{tabular}\end{table*}
+
+\section{Target From the Lap Time Simulation}
+A wing was added to my lap time simulator for Brands Hatch Indy and Donington Park. The first version treated the car as a single point, so the downforce added grip to all four tyres. With a downforce area $C_lA$ of 0.43~m$^2$, a lift to drag ratio of 13 and 12~kg of added mass, this predicted a gain of 0.18~s and 0.34~s per lap. The targets chosen from it were $C_lA \geq 0.4$~m$^2$ and a lift to drag ratio of at least 8.
+
+This was wrong for a rear wing. The wing sits behind the rear axle, so it loads the rear tyres and takes a little load off the front ones. The simulator was changed to treat the two axles separately, with a wheelbase of 2.33~m, 48 percent of the weight on the front and the wing 0.7~m behind the rear axle. The result depends on which end of the car runs out of grip first without a wing (Fig.~\ref{f:lap}).
+
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.97\columnwidth, height=0.66\columnwidth,
+  xlabel={Rear grip as a share of front grip (\%)}, ylabel={Time saved per lap (s)},
+  xmin=94, xmax=102, xtick={94,95,...,102}, ymin=-0.8, ymax=1.05, ytick={-0.5,0,0.5,1},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
+  axis on top=false, ymajorgrids, grid style={gray!18}, tick align=outside, tick pos=left,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize, draw=none, at={(0.5,-0.27)}, anchor=north, legend columns=2, /tikz/every even column/.append style={column sep=8pt}}]
+\addplot[lapblue, very thick, mark=*, mark size=1.3pt] coordinates {(94,0.512) (95,0.425) (96,0.307) (97,0.153) (98,0.002) (99,-0.161) (100,-0.323) (101,-0.323) (102,-0.323)};
+\addplot[navy, very thick, densely dashed, mark=square*, mark size=1.2pt, mark options={solid}] coordinates {(94,0.917) (95,0.725) (96,0.485) (97,0.252) (98,-0.031) (99,-0.352) (100,-0.671) (101,-0.672) (102,-0.672)};
+\addplot[black!60, thin, forget plot] coordinates {(94,0) (102,0)};
+\addplot[black!45, thin, dotted, forget plot] coordinates {(100,-0.8) (100,1.05)};
+\node[font=\scriptsize, black!65, anchor=north west] at (axis cs:100.1,1.0) {balanced};
+\node[font=\scriptsize, black!65, anchor=west] at (axis cs:98.4,0.35) {wing faster};
+\node[font=\scriptsize, black!65, anchor=west] at (axis cs:94.3,-0.35) {wing slower};
+\draw[->, black!55] (axis cs:98.25,0.12) -- (axis cs:98.25,0.55);
+\draw[->, black!55] (axis cs:96.1,-0.12) -- (axis cs:96.1,-0.6);
+\legend{Brands Hatch Indy, Donington Park}
+\end{axis}
+\end{tikzpicture}
+\caption{Lap Time Saved by the Rear Wing With the Load on Each Axle}\label{f:lap}\end{figure}
+
+The wing only helps if the car without it is limited by its rear tyres by more than about 2 percent. On a balanced car it costs 0.32~s and 0.67~s per lap, because the front tyres lose load. The wing should therefore be used on a car that oversteers, or be matched by a front splitter, and the earlier figures of 0.18~s and 0.34~s apply only if the downforce is balanced between the two ends.
+
+\section{Wing Section in Two Dimensions}
+The forces on a section of the wing are shown in Fig.~\ref{f:forces}. The downforce $L$ and the drag $D$ are found from
+\begin{equation}
+L = \tfrac12\rho V^2 S C_L, \qquad D = \tfrac12\rho V^2 S C_D,
+\end{equation}
+where $\rho$ is the air density, $V$ is the speed of the air and $S$ is the area of the wing seen from above.
+
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=3.84cm,y=3.84cm,>={Stealth[length=2.2mm]},line cap=round]
+\draw[line width=0.8pt] plot coordinates {(0.9848,0.1736) (0.9826,0.1699) (0.9783,0.1640) (0.9741,0.1590) (0.9688,0.1536) (0.9623,0.1481) (0.9529,0.1410) (0.9446,0.1353) (0.9337,0.1283) (0.9187,0.1193) (0.9049,0.1116) (0.8855,0.1013) (0.8688,0.0930) (0.8436,0.0814) (0.8177,0.0700) (0.7854,0.0566) (0.7519,0.0434) (0.7240,0.0329) (0.6885,0.0201) (0.6587,0.0097) (0.6207,-0.0031) (0.6015,-0.0094) (0.5759,-0.0175) (0.5483,-0.0259) (0.5197,-0.0345) (0.4934,-0.0421) (0.4623,-0.0509) (0.4329,-0.0588) (0.4051,-0.0657) (0.3779,-0.0721) (0.3475,-0.0786) (0.3159,-0.0844) (0.2833,-0.0889) (0.2524,-0.0915) (0.2324,-0.0922) (0.2149,-0.0921) (0.1935,-0.0911) (0.1755,-0.0896) (0.1579,-0.0874) (0.1419,-0.0848) (0.1262,-0.0818) (0.1107,-0.0781) (0.0944,-0.0734) (0.0812,-0.0689) (0.0604,-0.0604) (0.0456,-0.0529) (0.0374,-0.0479) (0.0274,-0.0407) (0.0215,-0.0356) (0.0163,-0.0302) (0.0114,-0.0243) (0.0084,-0.0198) (0.0045,-0.0131) (0.0021,-0.0072) (0.0007,-0.0028) (-0.0002,0.0014) (-0.0002,0.0060) (0.0002,0.0070) (0.0016,0.0091) (0.0059,0.0119) (0.0123,0.0138) (0.0190,0.0154) (0.0307,0.0176) (0.0436,0.0194) (0.0611,0.0213) (0.0784,0.0228) (0.1008,0.0245) (0.1269,0.0261) (0.1618,0.0272) (0.1993,0.0272) (0.2503,0.0270) (0.2959,0.0270) (0.3342,0.0275) (0.3824,0.0287) (0.4313,0.0308) (0.4808,0.0340) (0.5280,0.0379) (0.5781,0.0436) (0.6324,0.0512) (0.6766,0.0586) (0.7150,0.0660) (0.7357,0.0704) (0.7616,0.0764) (0.7870,0.0829) (0.8064,0.0883) (0.8265,0.0943) (0.8644,0.1073) (0.8922,0.1184) (0.9132,0.1278) (0.9349,0.1388) (0.9462,0.1453) (0.9596,0.1540) (0.9750,0.1661) (0.9779,0.1687) (0.9828,0.1734) (0.9848,0.1736)} -- cycle;
+\draw[dashed, black!55] (0,0) -- (0.985,0.174);
+\draw[dashed, black!55] (0,0) -- (-0.492,-0.087);
+\draw[dashed, black!55] (0,0) -- (-0.50,0);
+\draw[black!70] (-0.42,0) arc[start angle=180, end angle=190, radius=0.42];
+\node[left, font=\footnotesize] at (-0.50,-0.045) {$\alpha$};
+\foreach \y in {0.36,0.25,0.14} \draw[->, black!70] (-0.50,\y) -- (-0.14,\y);
+\node[above, font=\footnotesize] at (-0.32,0.36) {air speed $V$};
+\draw[black!45] (0,0) -- (-0.039,0.221)  (0.985,0.174) -- (0.946,0.394);
+\draw[<->] (-0.035,0.197) -- (0.950,0.371) node[midway, above, sloped, font=\footnotesize] {chord $c$};
+\fill (0.428,-0.011) circle (1.4pt);
+\draw[->, very thick] (0.428,-0.011) -- (0.428,-0.531) node[below, font=\footnotesize, black] {downforce $L$};
+\draw[->, very thick] (0.428,-0.011) -- (1.228,-0.011) node[right, font=\footnotesize, black] {drag $D$};
+\end{tikzpicture}
+\caption{Forces on the Wing Section, Mounted Upside Down on the Car}\label{f:forces}\end{figure}
+
+The Selig S1223 section was chosen because it produces high lift at low speed and has published wind tunnel results~\cite{selig,uiuc}. It was modelled in Ansys Fluent with the Transition SST model, using a chord of 250~mm (Fig.~\ref{f:mesh}).
+
+\begin{figure}[!htb]\centering\includegraphics[width=0.88\columnwidth]{fig/mesh2d.png}\caption{Mesh Around the Wing Section}\label{f:mesh}\end{figure}
+
+\begin{table}[!htb]\centering\caption{Comparison With the Wind Tunnel at a Reynolds Number of 200,000}\label{t:tunnel}
+\begin{tabular}{ccccc}\toprule
+Angle & $C_l$ & Tunnel & $C_d$ & Tunnel\\\midrule
+$0^\circ$ & 1.085 & 1.078 & 0.0204 & 0.0191\\
+$4^\circ$ & 1.474 & 1.439 & 0.0262 & 0.0231\\
+$8^\circ$ & 1.785 & 1.744 & 0.0386 & 0.0316\\\bottomrule
+\end{tabular}\end{table}
+
+The model is compared with the tunnel in Table~\ref{t:tunnel}. The first attempt gave a drag that was about 30 percent too high. Part of this was traced to an air domain that was too small, to a trailing edge that I had made blunt and to a coordinate file that did not match the tested shape. The drag that remains is 7 to 22 percent high and its cause is not yet known. At the speed of the car the angle with the best lift to drag ratio was $4^\circ$ (Fig.~\ref{f:sweep}).
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=1.3cm}, width=0.34\textwidth, height=0.25\textwidth,
+  xlabel={Angle of attack (degrees)}, xtick={0,2,4,6,8,10}, grid=major, grid style={gray!20},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize}, title style={font=\footnotesize},
+  every axis plot/.append style={lapblue, thick, mark=*, mark size=1.5pt, mark options={fill=lapblue}}]
+\nextgroupplot[title={Lift coefficient, $C_l$}]
+\addplot[lapblue, thick, mark=*, mark size=1.5pt, mark options={fill=lapblue}] coordinates {(0,1.1636) (2,1.371) (4,1.5747) (6,1.7592) (8,1.9316) (10,2.091)};
+\nextgroupplot[title={Drag coefficient, $C_d$}, scaled y ticks=false, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3}]
+\addplot[lapblue, thick, mark=*, mark size=1.5pt, mark options={fill=lapblue}] coordinates {(0,0.01483) (2,0.0167) (4,0.01848) (6,0.02161) (8,0.02495) (10,0.02865)};
+\nextgroupplot[title={Lift to drag ratio, $C_l/C_d$}]
+\addplot[lapblue, thick, mark=*, mark size=1.5pt, mark options={fill=lapblue}] coordinates {(0,78.463) (2,82.096) (4,85.211) (6,81.407) (8,77.419) (10,72.984)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Lift and Drag of the Section at 29.2 m/s}\label{f:sweep}
+\end{figure*}
+
+\section{Whole Wing and End Plates}
+The wing has a span of 1.4~m. Half of it was simulated with a symmetry plane. The plain wing gave about 207~N of downforce at 105~km/h, which agreed with lifting line theory to within 3 percent. A first mesh had surface cells that were too thick for the turbulence model, and repeating the plain wing with thinner cells changed the downforce by only 0.3 percent. With the thinner cells, meshes of 487, 747 and 915 thousand cells gave 209, 207 and 207~N.
+
+The downforce with each end plate is shown in Fig.~\ref{f:bars}. The drag changed very little, between 16.5 and 17.0~N in every case.
+
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=0.021cm,y=0.52cm]
+\foreach \n/\v/\y in {None/207/5,{Rectangle, 120 mm}/223/4,{Shaped, 80 mm}/218/3,{Shaped, 120 mm}/223/2,{Shaped, 170 mm}/227/1}{
+ \fill[lapblue] (0,\y-0.3) rectangle (\v,\y+0.3);
+ \node[left] at (0,\y) {\footnotesize \n}; \node[right] at (\v,\y) {\footnotesize \v\,N};}
+\draw (0,0.4) -- (0,5.6); \draw (0,0.4) -- (240,0.4);
+\foreach \x in {0,50,100,150,200} \draw (\x,0.4) -- (\x,0.25) node[below] {\footnotesize \x};
+\node at (120,-0.9) {\footnotesize Downforce at 105 km/h (N)};
+\end{tikzpicture}
+\caption{Downforce With Each End Plate}\label{f:bars}\end{figure}
+
+The shaped plate that reaches 120~mm below the wing was chosen (Fig.~\ref{f:wing}), and the air speed around the middle of the wing is shown in Fig.~\ref{f:speed}. The 170~mm plate gave slightly more downforce, but it is larger and would catch more side wind.
+
+\begin{figure}[!htb]\centering\includegraphics[width=0.6\columnwidth]{fig/wing_above.png}\\[2pt]
+\includegraphics[width=0.6\columnwidth]{fig/wing_below.png}\caption{Pressure on the Wing With the Chosen End Plates, Seen From Above (Upper) and From Below (Lower)}\label{f:wing}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=0.82\columnwidth]{fig/midspan.png}\caption{Air Speed Around the Middle of the Wing}\label{f:speed}\end{figure}
+
+\section{Effect of the Car Body}
+The simulations above have the wing in clean air. To see what the car does to it, the centreline of the car was traced from a side drawing, with a hard top added, and simulated in two dimensions with the wing above the boot (Fig.~\ref{f:car}). The same wing was then run at the same height without the car. A $k$-$\omega$ SST model was used with a moving ground.
+
+\begin{figure*}[t]\centering\includegraphics[width=0.8\textwidth]{fig/car_speed.png}\caption{Air Speed Over the Centreline of the Car in Two Dimensions}\label{f:car}\end{figure*}
+
+With the car, the air reached the wing about 15~degrees downwards at 35~m/s, against 6~degrees and 30~m/s without it. The downforce of the section was 68 percent higher, and the drag was negative, because the tilted force on the wing points partly forwards. These numbers should not be used as forces. A two dimensional car is in effect infinitely wide, so no air can pass round its sides, and this exaggerates both the speed and the angle. The result does show that the angle of the wing should be chosen with the car in the model, and it may need to be changed by more than the slot allows. It was not used for the loads. A linear estimate shows that with 68 percent more downforce the upright stress would be about 44~MPa and the friction margin of the boot joint bolts about 1.7.
+
+\section{Wing Structure}
+The airflow simulations give the outside shape of the wing only. A simple structure was chosen to check that such a wing could carry the load: a 1~mm skin of woven carbon fibre over a foam core, with aluminium inserts bonded inside where the brackets bolt on. The section properties were found from the S1223 outline and the wing was treated as a beam on two supports 820~mm apart, carrying 800~N.
+
+The largest stress in the skin was 7.5~MPa, against a strength of about 400~MPa. The wing sagged 0.3~mm between the supports and twisted 0.6 degrees under the pitching moment. The estimated mass was 2.5~kg, so the 5~kg used elsewhere is cautious. The bond of the inserts and local damage to the skin have not been tested.
+
+\section{Mounts}
+The mounts are two swan neck uprights bolted to the structure below the boot lid, with a diagonal brace between them. The material is aluminium 6082-T6. The wing was first placed 300~mm above the boot lid, and it was lowered by 50~mm when a check against a side drawing of the car showed that the top of the mounts was above a height limit of 100~mm over the roof~\cite{ta}. The highest point is now about 12~mm below that limit, which is less than the accuracy of the drawing, so it needs to be measured on a car.
+
+\subsection{Material Selection}
+The material was chosen with Ansys Granta EduPack. The limits were a Young's modulus of at least 60~GPa, a yield strength of at least 150~MPa, an elongation of at least 6~percent, a fatigue strength of at least 80~MPa and a price of at most 8~GBP per kilogram, which left 900 of 4392 materials (Fig.~\ref{f:material}). The last two finalists were the aluminium alloys 6082-T6 and 7075-T6. Their stiffness for each kilogram is about the same, so the higher strength of 7075 would gain nothing in a part limited by stiffness, and 6082 costs about half as much. The elongation and price limits were my own choice and they rule out brittle composites.
+
+\begin{figure}[!htb]\centering\includegraphics[width=0.95\columnwidth]{fig/material.png}\caption{Yield Strength Against Density in EduPack, With the Materials That Pass the Limits in Colour}\label{f:material}\end{figure}
+
+\subsection{Loads and Targets}
+The design loads for one upright are 400~N of downforce, which includes a bump load, 37.5~N of drag and 100~N sideways. The targets were a deflection of no more than 10~mm and a stress of no more than 70~MPa. A solid plate of 10~mm thickness without the brace bent 12.5~mm sideways, and adding the brace reduced this to 5~mm.
+
+\subsection{Mass Optimisation}
+A topology optimisation in Ansys was used to keep 40 percent of the material while the plate could still be cut straight through (Fig.~\ref{f:topo}). This was run on the first solid block, before the angle of the wing was corrected and the wing was lowered. The result was redrawn in SolidWorks with straight lines and arcs, giving a single 12~mm plate of 1.6~kg that bent 4.9~mm. At the original wing height a light plate bent 6.6~mm against 5~mm for the solid block, so part of this result came from lowering the wing.
+
+\begin{figure}[!htb]\centering\includegraphics[width=\columnwidth,height=0.2\textheight,keepaspectratio]{fig/topology.png}\caption{Result of the Topology Optimisation of the Solid Block}\label{f:topo}\end{figure}
+
+\subsection{Twin Plate Upright}
+The single plate had two problems. Its first natural frequency was 14.8~Hz, which is the speed at which a wheel turns at 105~km/h, and the boot lid could not be opened past it. The final design keeps the same outline but uses two plates of 6~mm held 20~mm apart by spacers (Fig.~\ref{f:cad}). The plates are cut just above the boot lid and bolted to a 20~mm block between them, so the upper halves and the wing can be lifted off by removing four M8 bolts before the boot is opened. Each upright has a mass of 2.25~kg, which is 0.6~kg more than the single plate.
+
+\begin{figure}[!htb]\centering\includegraphics[width=\columnwidth,height=0.23\textheight,keepaspectratio]{fig/mount_cad.png}\caption{The Twin Plate Upright in SolidWorks}\label{f:cad}\end{figure}
+
+\subsection{Checks on the Final Design}
+The results are compared in Table~\ref{t:mount}. Three mesh sizes gave deflections within 0.02~mm of each other and peak stresses of 31 to 35~MPa (Fig.~\ref{f:stress}, left). The buckling load factor was 27 and the first natural frequency 33.6~Hz, above the 25~Hz that the wheels reach at top speed (Fig.~\ref{f:stress}, right). These results treat the brace, the bolted joint and the spacers as rigid. They hold both plates of the foot, but holding only the outer plate, as the bracket does, changed the deflection from 1.13 to 1.15~mm and the buckling load factor from 27 to 25, with the same frequency. A built part would still bend more and vibrate at a lower frequency.
+
+\begin{table}[!htb]\centering\caption{Results for One Upright Under the Combined Load}\label{t:mount}
+\begin{tabular}{lccc}\toprule
+Quantity & Solid block & Single plate & Twin plate\\\midrule
+Plate thickness (mm) & 10 & 12 & $2\times6$\\
+Mass (kg) & 3.3 & 1.6 & 2.25\\
+Deflection (mm) & 5.0 & 4.9 & 1.1\\
+Peak stress (MPa) & 32 & 49 & 35\\
+First frequency (Hz) & - & 14.8 & 33.6\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[!htb]\centering
+\includegraphics[height=0.2\textheight]{fig/mount_stress.png}\hfill\includegraphics[height=0.2\textheight]{fig/mode1.png}
+\caption{Twin Plate Upright: Stress Under the Combined Load (Left) and First Vibration Mode (Right)}\label{f:stress}\end{figure}
+
+\subsection{Joints}
+Each foot is held by four M8 bolts, and the friction between the faces is about 3.8 times the largest shear load on a bolt. At the boot joint it is about 2.7 times. The top of each upright sits between the two ears of a bracket bolted to the wing (Fig.~\ref{f:bracket}), which follows the shape of the wing and is held by four M6 bolts into an aluminium insert bonded inside it, with a layer of glass fibre to keep the aluminium away from the carbon. The upright is held by two M8 bolts, and the rear hole in the bracket is a slot that changes the angle of the wing by about 4.5 degrees either way.
+
+The brace is made from two aluminium tubes of 20~mm diameter and 2~mm wall with rod ends. A rod end bolted straight through an upright could not line up with its tube, so each end is bolted to a small angle tab, with the bolt running from front to back. The rod ends then sit within 8 degrees of square, the tubes pass each other with a gap of about 20~mm, and the buckling load of about 4.4~kN is several times the largest load on a tube.
+
+Each boot slot would need to be about 150 by 50~mm to pass the fixed stub, with a seal and a trim plate. The clearance as the lid swings open has not been checked, because no car was available.
+
+\begin{figure}[!htb]\centering\includegraphics[width=0.62\columnwidth]{fig/bracket.png}\caption{Bracket That Joins an Upright to the Wing}\label{f:bracket}\end{figure}
+
+\subsection{Chassis Bracket}
+Each foot is bolted to a bracket with an upright face, a base and two side webs, held to the car by four M8 bolts. It is designed for a flat surface 350~mm below the boot lid, and would have to be changed to suit the real structure. Two 20~mm holes in the upright face leave room for the bolts of the brace. The complete assembly is shown as modelled in SolidWorks in Fig.~\ref{f:asm} and as a rendering in Fig.~\ref{f:render}.
+
+\begin{figure}[!htb]\centering\includegraphics[width=\columnwidth]{fig/assembly.png}\caption{The Complete Assembly in SolidWorks}\label{f:asm}\end{figure}
+
+\begin{figure}[!htb]\centering\includegraphics[width=0.88\columnwidth]{fig/render_front.png}\caption{Rendering of the Final Design}\label{f:render}\end{figure}
+
+\section{Lifecycle}
+\subsection{Material}
+The aluminium parts have a finished mass of about 6.6~kg, not counting the inserts in the wing. Using the 2023 world average of 14.8~kg of carbon dioxide equivalent for each kilogram of new aluminium~\cite{iai}, the finished parts carry about 98~kg.
+
+\subsection{Manufacture}
+The plates of each upright are cut from sheet. If each were cut from its own rectangle, the metal bought would be about 15~kg, carrying about 220~kg of carbon dioxide and costing about 33~GBP at 2.25~GBP per kilogram, the middle of the price range in Granta EduPack. Nesting the parts closely and sending the offcuts for recycling would therefore matter more than any other change. The energy used in cutting and anodising, and the carbon fibre wing, are not included.
+
+\subsection{Use}
+The drag of the wing is about 25~N at 128~km/h. Published fuel consumption for this kind of engine is 250 to 350~g per kilowatt hour~\cite{bsfc}, which with drivetrain losses means that roughly a quarter of the energy in the petrol reaches the wheels. With petrol holding 32~MJ per litre~\cite{defra}, the drag uses about 0.3~L every 100~km. The lap time model gives a track consumption of 25 to 27~L every 100~km, and the added 12~kg, about 1 percent of the car, accounts for at most 0.3~L of this.
+
+No survey of track day distances was found. Drivers on a forum report about 240 to 400~km in a day and often a few days a year~\cite{ph}, so four days of 240~km for five years was assumed, about 4800~km. Over this distance the wing uses about 29~L of petrol, which is about 76~kg of carbon dioxide equivalent, including the production of the fuel~\cite{defra}.
+
+\subsection{End of Life}
+The aluminium parts are held together with bolts, so they can be taken apart, sorted and recycled, which takes far less energy than making new metal. The carbon fibre skin, the foam core and the bonded inserts are much harder to separate, and would probably not be recycled.
+
+\section{Limitations}
+The results should be used with the following limitations in mind.
+\begin{itemize}
+\item The wing forces come from clean air. The effect of the car was only simulated in two dimensions, which shows its direction but not its size.
+\item No wind tunnel data were available at the speed of the car or for the whole wing.
+\item The dimensions of the car and several of the loads are assumed.
+\item The chassis bracket is designed for an assumed flat surface, and the structure of the car under it was not checked.
+\item The drag of the wing section is higher than the measured value, and the reason is not known.
+\item The brace, joints and spacers were modelled as rigid, so the real mounts would bend more.
+\item The airflow over the whole car in three dimensions was not simulated.
+\item The clearance of the opening boot lid has not been checked, and the joints, brackets and brace tubes have only been checked by hand.
+\item Nothing has been built or tested.
+\end{itemize}
+
+\section{Conclusion}
+A model of the S1223 section was made that agrees with the wind tunnel lift to within 2.5 percent, although its drag is too high. The whole wing with the chosen end plates gave about 223~N of downforce at 105~km/h. The lap time model showed that a rear wing on its own only helps a car that is short of rear grip, which is the most important result of the study. A twin plate upright met the targets for deflection, stress, buckling and vibration in simulation, and lets the boot be opened. The work that remains is to measure a car, to test a built part and to simulate the whole car in three dimensions.
+
+\begin{thebibliography}{9}
+\bibitem{selig} M. S. Selig and J. J. Guglielmo, ``High-lift low Reynolds number airfoil design,'' \emph{Journal of Aircraft}, vol. 34, no. 1, pp. 72--79, 1997.
+\bibitem{uiuc} University of Illinois at Urbana-Champaign, ``Summary of low-speed airfoil data, volume 1.'' \url{https://m-selig.ae.illinois.edu/pd/pub/lsat/vol1/}
+\bibitem{ta} Time Attack, ``2026 Time Attack Championship regulations, draft version 4.'' \url{https://www.timeattack.co.uk/wp-content/uploads/2026/01/2026-TimeAttack_ChampionshipRegulations_DRAFT_v4.pdf}
+\bibitem{iai} International Aluminium Institute, ``Global aluminium industry greenhouse gas emissions intensity reduction continues,'' December 2024. \url{https://international-aluminium.org/global-aluminium-industry-greenhouse-gas-emissions-intensity-reduction-continues-with-total-emissions-below-2020-peak}
+\bibitem{bsfc} Wikipedia, ``Consumption map.'' \url{https://en.wikipedia.org/wiki/Consumption_map}
+\bibitem{defra} Department for Energy Security and Net Zero, ``Greenhouse gas reporting: conversion factors 2026,'' petrol, as reproduced at \url{https://secrreporting.co.uk/tools/defra-conversion-factors} and \url{https://greencalculus.com/data/defra-emission-factors/}
+\bibitem{ph} PistonHeads forum, ``True costs of track days'' and ``Track day costs.'' \url{https://www.pistonheads.com/gassing/topic.asp?h=0&t=738421} and \url{https://www.pistonheads.com/gassing/topic.asp?h=0&f=18&t=1965898}
+\end{thebibliography}
+\end{document}

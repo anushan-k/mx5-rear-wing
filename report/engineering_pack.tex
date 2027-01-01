@@ -1,0 +1,163 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.6cm,headheight=26pt]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{booktabs,tabularx,array,fancyhdr,xcolor,amsmath}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\itshape Design of a Track Day Rear Wing for the Mazda MX-5\\Engineering pack, December 2026}
+\fancyfoot[R]{\small \thepage\ \textbar\ P\,a\,g\,e}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+\section*{Requirements and Verification}
+Nothing has been built or load tested, so no result below is a physical test. ``Met (model)'' means met in a simulation or a hand calculation.
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.6cm}L>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+\textbf{Requirement} & \textbf{Source} & \textbf{How It Was Checked and Result} & \textbf{Status}\\\midrule
+Downforce area $C_lA \geq 0.4$ m$^2$ & Own target from lap model & Wing alone: 0.43 m$^2$. A 2D run with the car suggests more, size unknown & Met (model)\\
+Lift to drag ratio $\geq 8$ & Own target & Same simulation: about 13, wing only & Met (model)\\
+Faster lap with the wing & Aim of the study & Two axle lap model: slower by 0.3 to 0.7 s on a balanced car, faster only if rear grip is over 2\% short & \textbf{Not met} on a balanced car\\
+Deflection $\leq 10$ mm under the design loads & Borrowed from Formula Student & FEA of one upright, 1.13 mm & Met (model)\\
+Deflection $\leq 25$ mm under 50 N at any point & Borrowed from Formula Student & Not run & \textbf{Not checked}\\
+Upright stress $\leq 70$ MPa & Own: fatigue strength 106 MPa / 1.5 & FEA, 31 to 35 MPa over three meshes & Met (model)\\
+First natural frequency above 25 Hz & Wheel speed at 177 km/h & FEA with rigid brace and joints: 33.6 Hz & Met (model)\\
+Buckling load factor at least 3 & Own & FEA: 27, or 25 with only the outer foot plate held & Met (model)\\
+Brace tube does not buckle & Own & Hand: 4.4 kN against at most 0.7 kN & Met (hand)\\
+Brace rod ends within their swivel range & Assumed 15 degrees & Geometry: 4 to 7 degrees & Met (assumed limit)\\
+Boot joint bolts do not slip & Own: margin 1.5 & Hand: margin 2.7 & Met (hand)\\
+Chassis bolts do not slip & Own: margin 1.5 & Hand: margin 3.8, car surface assumed & Met (hand)\\
+Wing carries the load & Own & Hand: 7.5 MPa, 0.3 mm sag, assumed structure & Met (hand)\\
+Highest point $\leq$ roof + 100 mm & Time Attack draft rules & Side drawing overlay: 1333 against 1345 mm, drawing good to a few cm & Unconfirmed, measure on car\\
+No wider than the car & Time Attack rules & 1406 against 1720 mm & Met\\
+No more than 100 mm behind the car & Time Attack rules & End plate 46 mm behind the assumed tail & Met (assumed position)\\
+Not on moving suspension, no active aero & Time Attack rules & By design & Met\\
+Boot can be opened & Own & Wing lifts off by four bolts, lid clearance past the stub not checked & \textbf{Not checked}\\
+Car structure holds the brackets & Own & Car not available & \textbf{Not checked}\\
+\bottomrule
+\end{tabularx}}
+
+\newpage
+\section*{Design Failure Mode and Effects Analysis}
+S is severity, O occurrence and D how hard it is to detect, each from 1 to 10 (10 worst). The risk number is their product. The scores are my own judgement.
+
+{\scriptsize\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.1cm}cccc>{\raggedright\arraybackslash}p{3.3cm}L@{}}
+\toprule
+\textbf{Failure} & \textbf{Effect} & \textbf{S} & \textbf{O} & \textbf{D} & \textbf{RPN} & \textbf{Done} & \textbf{Still Open}\\\midrule
+Downforce at the rear only unloads the front tyres & Understeer at high speed & 9 & 6 & 6 & 324 & Two axle lap model shows it & Check balance on a car before use\\
+Car floor or bracket tears out & Wing leaves the car & 10 & 4 & 6 & 240 & Bracket and bolts sized by hand & Car structure not measured\\
+Wing insert debonds & Bracket pulls out of wing & 10 & 3 & 7 & 210 & Low bond stress, glass ply & Pull test\\
+Boot joint bolts lose clamp & Joint slips, wing moves & 8 & 4 & 4 & 128 & Margin 2.7, locking nuts, torque & Vibration and re-torque check\\
+Carbon to aluminium corrosion & Insert or bolts weaken & 6 & 4 & 5 & 120 & Glass ply, anodise & Inspect in service\\
+Water leaks through boot slots & Damage in the boot & 4 & 6 & 3 & 72 & Seal and trim plate proposed & Not designed\\
+Fatigue crack at a hole & Upright breaks & 9 & 2 & 4 & 72 & Stress 35 against 106 MPa & No fatigue test\\
+Sideways shake with the wheels & Cracks, loose bolts & 7 & 2 & 5 & 70 & Twin plates, 15 Hz to 33.6 Hz & Tap test on the built part\\
+Brace rod end loosens & Upright sways much more & 7 & 3 & 3 & 63 & Jam nuts in assembly steps & Check before each session\\
+Spacer missing or wrong length & Plates bent by the bolts & 6 & 3 & 3 & 54 & Matched lengths on drawing & Gauge at assembly\\
+Wing angle wrong or slot slips & Lost downforce, extra drag & 4 & 4 & 3 & 48 & Set with angle gauge & Mark the setting\\
+Lid fouls the fixed stub & Paint or lid damage & 3 & 6 & 2 & 36 & Slot noted as 150 by 50 mm & Try on a car\\
+Left and right brackets swapped & Bracket will not fit & 5 & 3 & 2 & 30 & Marked as a handed pair & Stamp LH and RH\\
+\bottomrule
+\end{tabularx}}
+
+\newpage
+\section*{Parts List and Costs}
+Three prices have a source: the plate (2.25 GBP per kg, middle of the 6082-T6 range in Ansys Granta EduPack), the spacers and the rod ends (supplier listings, ex VAT, see the manufacturing plan). Every other cost is \textbf{assumed} and needs a quote.
+
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{1.7cm}Lrrrp{3.4cm}@{}}
+\toprule
+\textbf{Drawing} & \textbf{Part} & \textbf{Qty} & \textbf{kg Each} & \textbf{GBP} & \textbf{Basis of Cost}\\\midrule
+MX-101, 102 & Upright plates, lower and upper, 6 mm & 4 + 4 & 0.48, 0.40 & 26 & EduPack, rectangle blanks\\
+ & Water jet cutting of the plates & 1 set & & 120 & Assumed\\
+MX-103 & Boot joint block, 20 mm & 2 & 0.32 & 30 & Assumed, machined\\
+MX-104, 105 & Spacers, M8 and M6 bore & 18 + 14 & 0.01 & 122 & GWR Fasteners, 3.80 each\\
+MX-106 & Brace tabs & 4 & 0.04 & 40 & Assumed, machined\\
+MX-107 & Wing brackets & 2 & 0.20 & 90 & Assumed, CNC\\
+MX-108 & Chassis brackets, left and right & 2 & 0.53 & 100 & Assumed, CNC\\
+MX-T01 & Drill jig, printed & 1 & & 10 & Assumed\\
+ & Brace tubes, 20 $\times$ 2 mm & 2 & 0.22 & 15 & Assumed\\
+ & M8 rod ends with jam nuts & 4 & & 78 & Simply Bearings, 19.54 each\\
+ & Bolts, nuts and washers, 8.8 and locking nuts & 1 set & & 25 & Assumed\\
+ & Black and clear anodising & 1 batch & & 60 & Assumed\\
+ & Wing, end plates and inserts, hand laid & 1 & 2.5 & 300 & Assumed materials only\\\midrule
+ & \textbf{Total} & & & \textbf{1016} & No labour or tooling\\
+\bottomrule
+\end{tabularx}}
+
+\section*{Fasteners and Torques}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Llrr@{}}
+\toprule
+\textbf{Joint} & \textbf{Bolt, per Car} & \textbf{Torque (Nm)} & \textbf{Note}\\\midrule
+Upright foot to chassis bracket & 8 $\times$ M8 $\times$ 55 & 25 & locking nut\\
+Brace tab through upright & 4 $\times$ M8 $\times$ 55 & 25 & locking nut\\
+Spacer in the unused brace hole & 2 $\times$ M8 $\times$ 45 & 25 & locking nut\\
+Boot joint & 8 $\times$ M8 $\times$ 45 & 25 & locking nut, torque mark\\
+Upright to wing bracket & 4 $\times$ M8 $\times$ 65 & 25 & set angle first\\
+Spacers without another bolt & 14 $\times$ M6 $\times$ 45 & 10 & locking nut\\
+Wing bracket to wing insert & 8 $\times$ M6 $\times$ 16 & 7 & threadlocker, into insert\\
+Rod end through tab web & 4 $\times$ M8 $\times$ 30 & 25 & locking nut\\
+Chassis bracket to car & 8 $\times$ M8, length unknown & 25 & depends on the car\\
+\bottomrule
+\end{tabularx}}
+
+Torques come from $T = KFd$ with $K = 0.2$ and a preload of 75\% of proof load for M8 (16.5 kN) and about 50\% for M6. They are calculated, not measured, and locking nuts and coatings change $K$.
+
+\section*{Assembly Steps}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Bond the four inserts into the wing. Seat the jig (MX-T01) on the nose with its centre 410 mm from mid span, drill and tap, then repeat on the other side.
+\item Build each upright flat on a table: inner plate, spacers, boot joint block, outer plate. Fit all bolts loosely.
+\item Fit the two lower boot joint bolts and all lower spacer bolts, then torque them. Repeat for the upper half.
+\item Fit the wing brackets to the wing with the M6 bolts.
+\item Fit the chassis brackets to the car, loosely.
+\item Feed each upright through its boot slot and bolt the foot to its bracket.
+\item Fit the brace tabs and tubes. Put the tab bolts in from the inboard side so that their ends point outboard, clear of the rod ends. Adjust the rod ends until each tube fits without force, then lock the jam nuts.
+\item Torque the foot bolts and the chassis bolts.
+\item Lower the wing on to the uprights, fit the four M8 bolts, set the angle with a digital level and torque.
+\item Mark every torqued head with paint. To open the boot, two people remove the upper boot joint bolts and lift the wing off.
+\end{enumerate}
+
+\newpage
+\section*{Tolerance Stack-up for the Wing Angle}
+The angle is set by two M8 bolts 50 mm apart. The table gives the error if the parts were simply bolted together without setting the angle.
+
+{\footnotesize
+\begin{tabularx}{0.9\textwidth}{@{}Lr@{}}
+\toprule
+\textbf{Contributor} & \textbf{Degrees ($\pm$)}\\\midrule
+Hole positions in the upright plates, 0.2 position, over 50 mm & 0.23\\
+Hole positions in the bracket, 0.2 position, over 50 mm & 0.23\\
+M8 bolts in 9.0 mm upright holes, $\pm$0.5 each, over 50 mm & 1.15\\
+Reamed pivot and 8.4 mm slot width, over 50 mm & 0.29\\
+Bracket position on the wing, 0.3 mm over 58 mm & 0.30\\
+Foot bolts in their holes, 1.0 mm over 80 mm & 0.72\\
+Flatness of the surface on the car, 0.5 mm over 80 mm (assumed) & 0.36\\\midrule
+Worst case (sum) & 3.26\\
+Likely (root sum of squares) & 1.49\\
+\bottomrule
+\end{tabularx}}
+
+One degree changes the lift of the section by about 6\%, so an unset wing could be about 9\% out, and the two brackets could disagree. The slot allows $\pm$4.6 degrees, which covers the worst case. The angle must therefore be set with a digital level (about $\pm$0.2 degrees, assumed) after assembly and before the bolts are torqued. The largest single term is bolt clearance in the 9 mm holes. Reaming the two upright holes at the wing to 8 mm would remove most of it.
+\newpage
+\section*{Hand Check of the Sideways Deflection}
+The finite element model gives 1.01~mm for 100~N sideways on one upright. This check treats the upright as a bent beam held at the brace point B, with a straight part of length $a = 300$~mm up to the neck N and an arm of length $b = 173$~mm from N to the load point.
+
+Two plates of thickness $t = 6$~mm and average solid width $w = 55$~mm, their centres $2e = 26$~mm apart. If the spacers make them act together,
+\[ I = 2w\left(\frac{t^3}{12} + t e^2\right) = 1.14\times10^{5}\ \text{mm}^4, \qquad E = 70\ \text{GPa}. \]
+
+For bending, the arm is resolved along and across the straight part and is 114~mm along and 131~mm across. By energy methods,
+\[ \delta_{arm} = \frac{Pb^3}{3EI} = 0.02\ \text{mm}, \qquad \delta_{leg} = \frac{P\left[(a+114)^3 - 114^3\right]}{3EI} = 0.29\ \text{mm}. \]
+The foot, 246~mm below B, lets the upright rotate at B: $\theta = P(a+114)\,(246)/(4EI)$, which adds $\delta_{foot} = 0.13$~mm.
+
+For twisting, the load is 131~mm off the line of the straight part, so $T = 13.1$~Nm. Twist is resisted in two ways in parallel: each plate twisting ($J = 2wt^3/3$), and the two plates bending in their own planes in opposite directions (second moment $I_{ip} = 4.6\times10^{5}$~mm$^4$ each, $I_w = 2I_{ip}e^2$):
+\[ \phi_1 = \frac{Ta}{GJ} = 0.019,\qquad \phi_2 = \frac{Ta^3}{3EI_w} = 0.011,\qquad \phi = \left(\frac{1}{\phi_1}+\frac{1}{\phi_2}\right)^{-1} = 0.0069\ \text{rad}, \]
+giving $\delta_{twist} = 131\,\phi = 0.91$~mm.
+
+The total is $\delta = 0.02 + 0.29 + 0.13 + 0.91 = 1.35$~mm, which is 34\% above the model.
+
+The result agrees in size, and it shows that twisting, not bending, is most of the movement. It is not an independent proof: the average width, the frame shape and the twisting model were judged with the computer result already known. If the plates did not act together at all, bending alone would be about 25 times larger, so the result depends on the spacers holding the plates as assumed. The test plan is the way to settle that.
+\end{document}
