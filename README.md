@@ -30,6 +30,6 @@ The whole wing with its end plates, uprights, brackets, braces and fasteners is 
 - `analysis/`: lap time (MATLAB), lifting line, wing structure and bolt calculations
 
 ## Limits
-The car was not available, so its dimensions and structure are assumed. Wing forces come from clean air; a two dimensional run with the car shows that the real angle of the flow differs. The chassis bracket must be redesigned after measuring a car.
+The car's dimensions and structure are assumed. Wing forces come from clean air, and a 2D run with the car shows that the real angle of the flow slightly differs. The chassis bracket must be redesigned after taking real measurements from the car.
 
-Tools: Ansys (Fluent, Mechanical) student edition, SolidWorks educational edition, MATLAB, Blender, Granta EduPack.
+Tools: Ansys (Fluent, Mechanical), SolidWorks, MATLAB, Granta EduPack, Blender.
