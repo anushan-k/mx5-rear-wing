@@ -1,6 +1,6 @@
 # Track Day Rear Wing for a Mazda MX-5 (NC)
 
-A design study of a rear wing: a downforce target from a lap time model, airflow simulation, end plates, mounts reduced in mass and checked by FEA, and manufacturing drawings. Nothing has been built or load tested.
+A design study of a rear wing: a downforce target from a lap time model, airflow simulation, end plates, mounts reduced in mass and checked by FEA, and manufacturing drawings.
 
 ![Rendering](images/2_front_quarter.png)
 
